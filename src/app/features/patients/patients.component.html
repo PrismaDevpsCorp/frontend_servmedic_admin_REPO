@@ -1,0 +1,103 @@
+<div class="patients-page">
+  <section class="page-hero">
+    <div>
+      <p class="eyebrow">Gestión de pacientes</p>
+      <h1>Pacientes registrados</h1>
+      <p>
+        Consulta pacientes de la plataforma, datos de contacto, cantidad de solicitudes
+        y última atención registrada.
+      </p>
+    </div>
+
+    <button type="button" class="primary-button" (click)="loadPatients()">
+      Actualizar
+    </button>
+  </section>
+
+  <section class="search-card">
+    <div>
+      <span>Buscar paciente</span>
+      <p>Filtra por nombre, DNI, correo o celular.</p>
+    </div>
+
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Ejemplo: Juan, 12345678, correo..."
+        [(ngModel)]="searchText"
+        (keyup.enter)="loadPatients()" />
+
+      <button type="button" (click)="loadPatients()">
+        Buscar
+      </button>
+
+      <button type="button" class="secondary" (click)="clearSearch()">
+        Limpiar
+      </button>
+    </div>
+  </section>
+
+  <div *ngIf="loading" class="state-card">
+    Cargando pacientes...
+  </div>
+
+  <div *ngIf="errorMessage" class="state-card error">
+    {{ errorMessage }}
+  </div>
+
+  <section class="patients-card" *ngIf="!loading && !errorMessage">
+    <div class="table-header">
+      <h2>Listado de pacientes</h2>
+      <span>{{ patients.length }} registros</span>
+    </div>
+
+    <div class="empty" *ngIf="patients.length === 0">
+      No hay pacientes que coincidan con la búsqueda.
+    </div>
+
+    <div class="patients-list" *ngIf="patients.length > 0">
+      <article class="patient-card" *ngFor="let patient of patients">
+        <div class="identity">
+          <div class="avatar">
+            {{ patient.fullName.charAt(0) }}
+          </div>
+
+          <div>
+            <h3>{{ patient.fullName }}</h3>
+            <p>{{ patient.email }}</p>
+            <small>DNI: {{ patient.dni }} · Cel: {{ patient.mobilePhone }}</small>
+          </div>
+        </div>
+
+        <div class="patient-grid">
+          <div class="info-box">
+            <span>ID Paciente</span>
+            <strong>#{{ patient.patientProfileId }}</strong>
+            <small>Usuario #{{ patient.userId }}</small>
+          </div>
+
+          <div class="info-box">
+            <span>Total solicitudes</span>
+            <strong>{{ patient.totalMedicalRequests }}</strong>
+            <small>Servicios generados</small>
+          </div>
+
+          <div class="info-box">
+            <span>Última solicitud</span>
+            <strong>{{ patient.lastRequestCode || 'Sin solicitudes' }}</strong>
+            <small>
+              {{ patient.lastRequestCreatedAt ? (patient.lastRequestCreatedAt | date:'dd/MM/yyyy HH:mm') : 'Sin fecha' }}
+            </small>
+          </div>
+
+          <div class="info-box">
+            <span>Estado última solicitud</span>
+            <strong class="badge" [ngClass]="statusClass(patient.lastRequestStatus)">
+              {{ statusLabel(patient.lastRequestStatus) }}
+            </strong>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>

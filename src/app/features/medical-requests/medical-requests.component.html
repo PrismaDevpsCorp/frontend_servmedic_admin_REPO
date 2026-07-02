@@ -1,0 +1,162 @@
+<div class="requests-page">
+  <section class="page-hero">
+    <div>
+      <p class="eyebrow">Operación médica</p>
+      <h1>Solicitudes médicas</h1>
+      <p>
+        Monitorea las solicitudes generadas por pacientes, su estado operativo,
+        especialista asignado, ubicación, pago y trazabilidad del servicio.
+      </p>
+    </div>
+
+    <button type="button" class="primary-button" (click)="loadRequests()">
+      Actualizar
+    </button>
+  </section>
+
+  <section class="filters-card">
+    <span>Filtrar por estado:</span>
+
+    <div class="filter-buttons">
+      <button
+        type="button"
+        *ngFor="let item of statuses"
+        [class.active]="selectedStatus === item.value"
+        (click)="loadRequests(item.value)">
+        {{ item.label }}
+      </button>
+    </div>
+  </section>
+
+  <div *ngIf="loading" class="state-card">
+    Cargando solicitudes médicas...
+  </div>
+
+  <div *ngIf="errorMessage" class="state-card error">
+    {{ errorMessage }}
+  </div>
+
+  <section class="requests-card" *ngIf="!loading && !errorMessage">
+    <div class="table-header">
+      <h2>Listado de solicitudes</h2>
+      <span>{{ requests.length }} registros</span>
+    </div>
+
+    <div class="empty" *ngIf="requests.length === 0">
+      No hay solicitudes para el filtro seleccionado.
+    </div>
+
+    <div class="requests-list" *ngIf="requests.length > 0">
+      <article class="request-item" *ngFor="let request of requests">
+        <div class="request-main">
+          <div class="code-block">
+            <span>Código</span>
+            <strong>{{ request.requestCode }}</strong>
+            <small>{{ request.createdAt | date:'dd/MM/yyyy HH:mm' }}</small>
+          </div>
+
+          <div class="status-block">
+            <strong class="badge" [ngClass]="statusClass(request.status)">
+              {{ statusLabel(request.status) }}
+            </strong>
+            <small>{{ paymentLabel(request) }}</small>
+          </div>
+        </div>
+
+        <div class="request-grid">
+          <div class="info-box">
+            <span>Paciente</span>
+            <strong>{{ request.patientFullName }}</strong>
+            <small>{{ request.patientMobilePhone }} · {{ request.patientEmail }}</small>
+          </div>
+
+          <div class="info-box">
+            <span>Especialista</span>
+            <strong>{{ specialistLabel(request) }}</strong>
+            <small>{{ request.specialistMobilePhone || 'Pendiente de asignación' }}</small>
+          </div>
+
+          <div class="info-box">
+            <span>Servicio</span>
+            <strong>{{ request.serviceName }}</strong>
+            <small>{{ request.serviceCode }}</small>
+          </div>
+
+          <div class="info-box">
+            <span>Monto estimado</span>
+            <strong>{{ money(request.estimatedAmount) }}</strong>
+            <small>
+              Comisión:
+              {{ request.platformCommissionAmount ? money(request.platformCommissionAmount) : 'Sin pago' }}
+            </small>
+          </div>
+        </div>
+
+        <div class="location-card">
+          <div>
+            <span>Dirección</span>
+            <strong>{{ request.addressText }}</strong>
+            <small>{{ request.addressReference || 'Sin referencia' }}</small>
+          </div>
+
+          <button
+            type="button"
+            class="map-button"
+            [disabled]="request.latitude === null || request.longitude === null"
+            (click)="openMap(request)">
+            Ver mapa
+          </button>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item active">
+            <span>Creada</span>
+            <strong>{{ request.createdAt ? (request.createdAt | date:'dd/MM HH:mm') : '-' }}</strong>
+          </div>
+
+          <div class="timeline-item" [class.active]="request.acceptedAt">
+            <span>Aceptada</span>
+            <strong>{{ request.acceptedAt ? (request.acceptedAt | date:'dd/MM HH:mm') : '-' }}</strong>
+          </div>
+
+          <div class="timeline-item" [class.active]="request.startedRouteAt">
+            <span>Ruta</span>
+            <strong>{{ request.startedRouteAt ? (request.startedRouteAt | date:'dd/MM HH:mm') : '-' }}</strong>
+          </div>
+
+          <div class="timeline-item" [class.active]="request.startedAttentionAt">
+            <span>Atención</span>
+            <strong>{{ request.startedAttentionAt ? (request.startedAttentionAt | date:'dd/MM HH:mm') : '-' }}</strong>
+          </div>
+
+          <div class="timeline-item" [class.active]="request.finishedAt">
+            <span>Finalizada</span>
+            <strong>{{ request.finishedAt ? (request.finishedAt | date:'dd/MM HH:mm') : '-' }}</strong>
+          </div>
+        </div>
+
+        <div class="payment-card" *ngIf="request.paymentStatus">
+          <div>
+            <span>Pago</span>
+            <strong>{{ request.paymentStatus }} · {{ request.paymentMethod }}</strong>
+          </div>
+
+          <div>
+            <span>Monto pagado</span>
+            <strong>{{ money(request.paidAmount) }}</strong>
+          </div>
+
+          <div>
+            <span>Comisión plataforma</span>
+            <strong>{{ money(request.platformCommissionAmount) }}</strong>
+          </div>
+
+          <div>
+            <span>Neto especialista</span>
+            <strong>{{ money(request.specialistNetAmount) }}</strong>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>

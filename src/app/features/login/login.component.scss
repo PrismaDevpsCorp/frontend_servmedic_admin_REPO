@@ -1,0 +1,1037 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.login-page,
+.login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 22px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(43, 211, 169, 0.35), transparent 32%),
+    radial-gradient(circle at 85% 15%, rgba(29, 78, 216, 0.30), transparent 34%),
+    linear-gradient(135deg, #041923 0%, #0b3435 42%, #071424 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+.login-page::before,
+.login-shell::before {
+  content: "";
+  position: absolute;
+  width: 760px;
+  height: 760px;
+  border-radius: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 34px 100px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(22px);
+  transform: rotate(0deg);
+}
+
+.login-card,
+.auth-card {
+  width: min(680px, 94vw);
+  position: relative;
+  z-index: 2;
+  padding: 58px 58px 50px;
+  border-radius: 34px;
+  background:
+    linear-gradient(145deg, rgba(245, 253, 255, 0.86), rgba(218, 238, 239, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 38px 90px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.80),
+    inset 0 -1px 0 rgba(4, 24, 39, 0.10);
+  backdrop-filter: blur(26px);
+}
+
+.info-panel {
+  display: none !important;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 48px;
+}
+
+.brand-icon {
+  width: 96px !important;
+  height: 96px !important;
+  min-width: 96px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg, #eefafa, #b8d2d7) !important;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 18px 34px rgba(4, 30, 45, 0.30),
+    inset 0 2px 4px rgba(255, 255, 255, 0.80),
+    inset 0 -5px 12px rgba(4, 30, 45, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.brand-icon img {
+  width: 78px !important;
+  height: 78px !important;
+  object-fit: contain;
+  display: block;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3.35rem);
+  line-height: 1;
+  letter-spacing: -0.07em;
+  color: #061226;
+  font-weight: 900;
+}
+
+.brand p {
+  margin: 8px 0 0;
+  font-size: clamp(1.05rem, 1.7vw, 1.45rem);
+  color: #152532;
+  opacity: 0.92;
+}
+
+.eyebrow,
+.login-card > span,
+.auth-card > span {
+  display: block;
+  margin-bottom: 14px;
+  color: #183542;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin: 0 0 24px;
+  font-size: clamp(3rem, 6vw, 4.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.075em;
+  color: #061226;
+  font-weight: 950;
+}
+
+.login-card > p,
+.auth-card > p {
+  max-width: 560px;
+  margin: 0 0 42px;
+  font-size: clamp(1.15rem, 2vw, 1.65rem);
+  line-height: 1.42;
+  color: #111c27;
+}
+
+form {
+  display: grid;
+  gap: 24px;
+}
+
+.field {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  font-size: clamp(1.05rem, 1.6vw, 1.55rem);
+  font-weight: 900;
+  color: #081426;
+}
+
+input {
+  width: 100%;
+  min-height: 78px;
+  padding: 0 30px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  outline: none;
+  background:
+    linear-gradient(145deg, rgba(40, 61, 66, 0.74), rgba(88, 111, 113, 0.56));
+  color: #ffffff;
+  font-size: clamp(1.25rem, 2.1vw, 1.9rem);
+  font-weight: 600;
+  box-shadow:
+    inset 0 4px 9px rgba(0, 0, 0, 0.30),
+    inset 0 -3px 8px rgba(255, 255, 255, 0.12),
+    0 11px 24px rgba(4, 20, 31, 0.27);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+input:focus {
+  transform: translateY(-1px);
+  border-color: rgba(45, 212, 191, 0.78);
+  box-shadow:
+    inset 0 4px 9px rgba(0, 0, 0, 0.30),
+    0 0 0 4px rgba(45, 212, 191, 0.14),
+    0 16px 30px rgba(4, 20, 31, 0.30);
+}
+
+button[type="submit"] {
+  min-height: 78px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 32px;
+  cursor: pointer;
+  color: #ffffff;
+  font-size: clamp(1.2rem, 2vw, 1.75rem);
+  font-weight: 950;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+  background:
+    linear-gradient(135deg, #37d16c 0%, #0f8d76 48%, #075d58 100%);
+  box-shadow:
+    0 18px 34px rgba(7, 95, 76, 0.42),
+    inset 0 2px 3px rgba(255, 255, 255, 0.30),
+    inset 0 -5px 12px rgba(0, 0, 0, 0.20);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow:
+    0 24px 42px rgba(7, 95, 76, 0.50),
+    inset 0 2px 3px rgba(255, 255, 255, 0.30);
+}
+
+button[type="submit"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+}
+
+.error {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(254, 226, 226, 0.86);
+  color: #991b1b;
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .login-page,
+  .login-shell {
+    padding: 22px 14px;
+  }
+
+  .login-page::before,
+  .login-shell::before {
+    width: 92vw;
+    height: 92vh;
+  }
+
+  .login-card,
+  .auth-card {
+    padding: 34px 26px 30px;
+    border-radius: 28px;
+  }
+
+  .brand {
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .brand-icon {
+    width: 70px !important;
+    height: 70px !important;
+    min-width: 70px !important;
+  }
+
+  .brand-icon img {
+    width: 56px !important;
+    height: 56px !important;
+  }
+
+  input,
+  button[type="submit"] {
+    min-height: 64px;
+    border-radius: 23px;
+  }
+}
+/* ===== AJUSTE FINAL MEDICDRIVE LOGIN ===== */
+
+.brand h1 {
+  font-size: clamp(4.7rem, 8.2vw, 6.7rem) !important;
+  line-height: 0.88 !important;
+  letter-spacing: -0.085em !important;
+  font-weight: 1000 !important;
+}
+
+.brand p {
+  font-size: clamp(1.25rem, 2.2vw, 1.95rem) !important;
+  margin-top: 10px !important;
+}
+
+h2 {
+  font-size: clamp(2.7rem, 4.9vw, 4.1rem) !important;
+  line-height: 0.95 !important;
+  margin-bottom: 28px !important;
+}
+
+.brand-icon {
+  width: 112px !important;
+  height: 112px !important;
+  min-width: 112px !important;
+}
+
+.brand-icon img {
+  width: 92px !important;
+  height: 92px !important;
+}
+
+.brand {
+  align-items: center !important;
+  gap: 28px !important;
+  margin-bottom: 56px !important;
+}
+
+@media (max-width: 760px) {
+  .brand h1 {
+    font-size: clamp(3rem, 12vw, 4.5rem) !important;
+  }
+
+  h2 {
+    font-size: clamp(2.25rem, 9vw, 3.4rem) !important;
+  }
+
+  .brand-icon {
+    width: 78px !important;
+    height: 78px !important;
+    min-width: 78px !important;
+  }
+
+  .brand-icon img {
+    width: 62px !important;
+    height: 62px !important;
+  }
+}
+
+/* =========================================================
+   MEDICDRIVE LOGIN FINAL - ESTILO REFERENCIA
+   ========================================================= */
+
+.login-page,
+.login-shell {
+  display: grid !important;
+  grid-template-columns: minmax(410px, 520px) minmax(620px, 1fr) !important;
+  gap: 28px !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  min-height: 100vh !important;
+  padding: 24px 28px !important;
+  background:
+    radial-gradient(circle at 10% 8%, rgba(72, 211, 161, 0.30), transparent 28%),
+    radial-gradient(circle at 88% 12%, rgba(68, 187, 255, 0.20), transparent 32%),
+    linear-gradient(135deg, #eaf7f1 0%, #edf7f8 42%, #dcecef 100%) !important;
+}
+
+.login-page::before,
+.login-shell::before {
+  display: none !important;
+}
+
+.login-card,
+.auth-card {
+  width: auto !important;
+  max-width: none !important;
+  min-height: calc(100vh - 48px) !important;
+  padding: 48px 42px 36px !important;
+  border-radius: 34px !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(239, 249, 249, 0.78)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.86) !important;
+  box-shadow:
+    0 28px 70px rgba(21, 68, 82, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(18px) !important;
+}
+
+.brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 20px !important;
+  margin-bottom: 42px !important;
+}
+
+.brand-icon {
+  width: 100px !important;
+  height: 100px !important;
+  min-width: 100px !important;
+  border-radius: 28px !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  border: 1px solid rgba(198, 224, 230, 0.95) !important;
+  box-shadow:
+    0 18px 35px rgba(17, 61, 77, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+
+.brand-icon img {
+  width: 82px !important;
+  height: 82px !important;
+  object-fit: contain !important;
+}
+
+.brand h1 {
+  font-size: clamp(3.8rem, 5.6vw, 5.4rem) !important;
+  line-height: 0.88 !important;
+  font-weight: 1000 !important;
+  letter-spacing: -0.085em !important;
+  color: #081426 !important;
+  margin: 0 !important;
+}
+
+.brand p {
+  font-size: clamp(1.2rem, 1.6vw, 1.55rem) !important;
+  color: #4b6179 !important;
+  margin: 10px 0 0 !important;
+}
+
+.eyebrow,
+.login-card > span,
+.auth-card > span {
+  display: block !important;
+  margin-bottom: 12px !important;
+  color: #50657d !important;
+  font-size: 0.95rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.13em !important;
+  text-transform: uppercase !important;
+}
+
+h2 {
+  font-size: clamp(2.55rem, 3.8vw, 3.55rem) !important;
+  line-height: 0.98 !important;
+  margin: 0 0 18px !important;
+  color: #081426 !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.075em !important;
+}
+
+.login-card > p,
+.auth-card > p {
+  margin: 0 0 34px !important;
+  max-width: 420px !important;
+  color: #4f647e !important;
+  font-size: 1.12rem !important;
+  line-height: 1.58 !important;
+}
+
+form {
+  display: grid !important;
+  gap: 22px !important;
+}
+
+.field {
+  display: grid !important;
+  gap: 9px !important;
+}
+
+label {
+  color: #122037 !important;
+  font-size: 1rem !important;
+  font-weight: 900 !important;
+}
+
+input {
+  min-height: 58px !important;
+  padding: 0 20px !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(193, 216, 223, 0.96) !important;
+  background: rgba(255, 255, 255, 0.62) !important;
+  color: #142035 !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.92),
+    0 10px 22px rgba(22, 70, 82, 0.08) !important;
+}
+
+input::placeholder {
+  color: rgba(42, 56, 75, 0.55) !important;
+}
+
+button[type='submit'] {
+  min-height: 62px !important;
+  border-radius: 999px !important;
+  margin-top: 4px !important;
+  background: linear-gradient(90deg, #1a9cc4 0%, #45cb70 100%) !important;
+  color: #ffffff !important;
+  font-size: 1.14rem !important;
+  font-weight: 900 !important;
+  border: 0 !important;
+  box-shadow:
+    0 16px 32px rgba(34, 155, 137, 0.27),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+.info-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-height: calc(100vh - 48px) !important;
+  border-radius: 34px !important;
+  padding: 70px 56px !important;
+  overflow: hidden !important;
+  position: relative !important;
+  background:
+    radial-gradient(circle at 84% 28%, rgba(255, 255, 255, 0.20), transparent 24%),
+    linear-gradient(135deg, #1e9fbd 0%, #31b79c 46%, #57c96b 100%) !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 28px 70px rgba(21, 68, 82, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+.info-panel::before {
+  content: "";
+  position: absolute;
+  right: 70px;
+  top: 72px;
+  width: 390px;
+  height: 280px;
+  opacity: 0.95;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.86), rgba(230,246,248,0.68));
+  clip-path: polygon(12% 28%, 62% 4%, 96% 28%, 46% 52%);
+  border: 2px solid rgba(255,255,255,0.72);
+  box-shadow: 0 22px 42px rgba(13, 80, 89, 0.24);
+}
+
+.info-panel::after {
+  content: "";
+  position: absolute;
+  right: 134px;
+  top: 238px;
+  width: 270px;
+  height: 170px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 24% 32%, #ffffff 0 9px, transparent 10px),
+    radial-gradient(circle at 74% 48%, #ffffff 0 9px, transparent 10px),
+    linear-gradient(135deg, rgba(255,255,255,0.30), rgba(255,255,255,0.12));
+  border: 1px solid rgba(255,255,255,0.38);
+  box-shadow: 0 22px 42px rgba(13, 80, 89, 0.20);
+}
+
+.info-panel .pulse {
+  width: 90px !important;
+  height: 90px !important;
+  border-radius: 28px !important;
+  background: rgba(255, 255, 255, 0.20) !important;
+  border: 1px solid rgba(255, 255, 255, 0.40) !important;
+  margin-bottom: 34px !important;
+}
+
+.info-panel h2 {
+  position: relative !important;
+  z-index: 2 !important;
+  max-width: 640px !important;
+  font-size: clamp(4rem, 6.2vw, 6.6rem) !important;
+  line-height: 0.95 !important;
+  color: #ffffff !important;
+  letter-spacing: -0.085em !important;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.16) !important;
+}
+
+.info-panel p {
+  position: relative !important;
+  z-index: 2 !important;
+  max-width: 760px !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 1.25rem !important;
+  line-height: 1.65 !important;
+}
+
+.info-stats,
+.stats {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  gap: 16px !important;
+  margin-top: 42px !important;
+}
+
+.info-stats div,
+.stats div {
+  min-width: 170px !important;
+  padding: 22px 24px !important;
+  border-radius: 22px !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+.info-stats strong,
+.stats strong {
+  display: block !important;
+  color: #ffffff !important;
+  font-size: 1.75rem !important;
+  line-height: 1 !important;
+  margin-bottom: 8px !important;
+}
+
+.info-stats span,
+.stats span {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.error {
+  border-radius: 18px !important;
+  background: rgba(254, 226, 226, 0.92) !important;
+  color: #991b1b !important;
+  padding: 16px 18px !important;
+  font-weight: 800 !important;
+}
+
+@media (max-width: 1100px) {
+  .login-page,
+  .login-shell {
+    grid-template-columns: 1fr !important;
+  }
+
+  .info-panel {
+    display: none !important;
+  }
+
+  .login-card,
+  .auth-card {
+    min-height: auto !important;
+  }
+}
+
+.brand-login-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+  max-width: 100%;
+}
+
+.brand-login-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.brand-logo-login {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-login-copy h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 3vw, 3.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.brand-login-copy p {
+  margin: 0.35rem 0 0;
+  font-size: 1.05rem;
+  color: #667892;
+}
+/* =========================================================
+   FIX FINAL LOGIN: MEDICDRIVE NO SE SALE DEL BORDE
+   ========================================================= */
+
+.login-card,
+.auth-card {
+  overflow: hidden !important;
+}
+
+.login-card .brand,
+.auth-card .brand {
+  max-width: 100% !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+}
+
+.login-card .brand-icon,
+.auth-card .brand-icon {
+  width: 86px !important;
+  height: 86px !important;
+  min-width: 86px !important;
+  border-radius: 24px !important;
+}
+
+.login-card .brand-icon img,
+.auth-card .brand-icon img {
+  width: 70px !important;
+  height: 70px !important;
+}
+
+.login-card .brand h1,
+.auth-card .brand h1 {
+  font-size: clamp(2.6rem, 3.7vw, 3.8rem) !important;
+  line-height: 0.92 !important;
+  letter-spacing: -0.075em !important;
+  white-space: nowrap !important;
+  max-width: calc(100% - 105px) !important;
+  overflow: hidden !important;
+  text-overflow: clip !important;
+}
+
+.login-card h2,
+.auth-card h2 {
+  font-size: clamp(2.25rem, 3.2vw, 3.05rem) !important;
+  line-height: 0.98 !important;
+}
+
+@media (max-width: 760px) {
+  .login-card .brand h1,
+  .auth-card .brand h1 {
+    font-size: clamp(2rem, 10vw, 3rem) !important;
+    white-space: normal !important;
+  }
+}
+
+/* =========================================================
+   FIX LOGO LOGIN: LOGO ALARGADO CON FONDO CLARO
+   ========================================================= */
+
+.login-card > .brand,
+.auth-card > .brand {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 126px !important;
+  margin: 0 0 38px 0 !important;
+  padding: 18px 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  border-radius: 30px !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(226, 250, 241, 0.88)) !important;
+  border: 1px solid rgba(190, 229, 220, 0.95) !important;
+  box-shadow:
+    0 18px 38px rgba(18, 72, 86, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+
+.login-card > .brand > :not(.brand-logo-login-wide),
+.auth-card > .brand > :not(.brand-logo-login-wide) {
+  display: none !important;
+}
+
+.brand-logo-login-wide {
+  display: block !important;
+  width: min(390px, 100%) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.login-card h2,
+.auth-card h2 {
+  font-size: clamp(2.15rem, 3.1vw, 3rem) !important;
+  line-height: 1 !important;
+}
+
+@media (max-width: 760px) {
+  .login-card > .brand,
+  .auth-card > .brand {
+    min-height: 96px !important;
+    padding: 14px 16px !important;
+  }
+
+  .brand-logo-login-wide {
+    width: min(300px, 100%) !important;
+  }
+}
+
+/* =========================================================
+   FIX FINAL LOGIN LOGO + STATS MEDICDRIVE
+   ========================================================= */
+
+.login-card > .brand,
+.auth-card > .brand {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 34px 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.login-logo-panel {
+  width: 100% !important;
+  min-height: 118px !important;
+  padding: 18px 22px !important;
+  border-radius: 30px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.97), rgba(225, 249, 241, 0.90)) !important;
+  border: 1px solid rgba(190, 229, 220, 0.95) !important;
+  box-shadow:
+    0 18px 38px rgba(18, 72, 86, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
+}
+
+.brand-logo-login-wide {
+  display: block !important;
+  width: min(420px, 100%) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Mantener Iniciar sesión más moderado */
+.login-card h2,
+.auth-card h2 {
+  font-size: clamp(2.05rem, 3vw, 2.85rem) !important;
+  line-height: 1 !important;
+}
+
+/* Tarjetas 24/7, 100%, Admin del panel derecho */
+.info-stats,
+.stats {
+  position: relative !important;
+  z-index: 3 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 16px !important;
+  margin-top: 34px !important;
+  align-items: stretch !important;
+}
+
+.info-stats > *,
+.stats > * {
+  min-width: 170px !important;
+  padding: 18px 20px !important;
+  border-radius: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
+
+.info-stats strong,
+.stats strong {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 0 6px 0 !important;
+  color: #ffffff !important;
+  font-size: 1.65rem !important;
+  line-height: 1 !important;
+  font-weight: 950 !important;
+}
+
+.info-stats span,
+.stats span {
+  display: block !important;
+  width: 100% !important;
+  color: rgba(255, 255, 255, 0.90) !important;
+  font-size: 0.98rem !important;
+  line-height: 1.25 !important;
+  font-weight: 500 !important;
+}
+
+@media (max-width: 760px) {
+  .login-logo-panel {
+    min-height: 92px !important;
+    padding: 14px 16px !important;
+  }
+
+  .brand-logo-login-wide {
+    width: min(330px, 100%) !important;
+  }
+}
+
+/* =========================================================
+   FIX DEFINITIVO LOGIN HTML CORREGIDO
+   ========================================================= */
+
+.login-card > .brand,
+.auth-card > .brand {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 34px 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.login-logo-panel {
+  width: 100% !important;
+  min-height: 118px !important;
+  padding: 18px 22px !important;
+  border-radius: 30px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.97), rgba(225, 249, 241, 0.90)) !important;
+  border: 1px solid rgba(190, 229, 220, 0.95) !important;
+  box-shadow:
+    0 18px 38px rgba(18, 72, 86, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
+}
+
+.brand-logo-login-wide {
+  display: block !important;
+  width: min(420px, 100%) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.login-card h2,
+.auth-card h2 {
+  font-size: clamp(2.05rem, 3vw, 2.85rem) !important;
+  line-height: 1 !important;
+}
+
+/* Tarjetas 24/7, 100%, Admin */
+.info-grid {
+  position: relative !important;
+  z-index: 3 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 16px !important;
+  margin-top: 34px !important;
+  align-items: stretch !important;
+}
+
+.info-grid article {
+  min-width: 170px !important;
+  padding: 18px 20px !important;
+  border-radius: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
+
+.info-grid article strong {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 0 6px 0 !important;
+  color: #ffffff !important;
+  font-size: 1.65rem !important;
+  line-height: 1 !important;
+  font-weight: 950 !important;
+}
+
+.info-grid article span {
+  display: block !important;
+  width: 100% !important;
+  color: rgba(255, 255, 255, 0.90) !important;
+  font-size: 0.98rem !important;
+  line-height: 1.25 !important;
+  font-weight: 500 !important;
+}
+
+@media (max-width: 760px) {
+  .login-logo-panel {
+    min-height: 92px !important;
+    padding: 14px 16px !important;
+  }
+
+  .brand-logo-login-wide {
+    width: min(330px, 100%) !important;
+  }
+}
+
+/* =========================================================
+   FIX URGENTE: MOSTRAR LOGO ALARGADO EN LOGIN
+   ========================================================= */
+
+.login-card > .brand > .login-logo-panel,
+.auth-card > .brand > .login-logo-panel {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 118px !important;
+  padding: 18px 22px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  border-radius: 30px !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.97), rgba(225, 249, 241, 0.90)) !important;
+  border: 1px solid rgba(190, 229, 220, 0.95) !important;
+  box-shadow:
+    0 18px 38px rgba(18, 72, 86, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
+}
+
+.login-card > .brand > .login-logo-panel > .brand-logo-login-wide,
+.auth-card > .brand > .login-logo-panel > .brand-logo-login-wide {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: min(420px, 100%) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+.login-card > .brand,
+.auth-card > .brand {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-bottom: 34px !important;
+  overflow: visible !important;
+}

@@ -1,0 +1,78 @@
+<div class="login-page">
+  <section class="login-card">
+    <div class="brand">
+      <div class="brand-icon"><img src="branding/md_icon.png" alt="MedicDrive"></div>
+      <div>
+<h1>MedicDrive</h1>
+        <span>Panel Administrativo</span>
+      </div>
+    </div>
+
+    <div class="intro">
+      <p class="eyebrow">Acceso seguro</p>
+      <h2>Iniciar sesión</h2>
+      <p>
+        Ingresa con tu usuario administrador para gestionar pacientes,
+        especialistas, solicitudes, pagos y calificaciones.
+      </p>
+    </div>
+
+    <form class="login-form" (ngSubmit)="submit()">
+      <label>
+        Usuario
+        <input
+          type="text"
+          name="username"
+          [(ngModel)]="username"
+          placeholder="admin"
+          autocomplete="username"
+          required />
+      </label>
+
+      <label>
+        Contraseña
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Ingrese su contraseña"
+          autocomplete="current-password"
+          required />
+      </label>
+
+      <div class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Validando...' : 'Ingresar al panel' }}
+      </button>
+    </form>
+  </section>
+
+  <section class="info-panel">
+    <div class="pulse"></div>
+    <h2>Gestión médica domiciliaria</h2>
+    <p>
+      Monitoreo administrativo de servicios médicos a domicilio,
+      trazabilidad operativa, validación profesional y control financiero.
+    </p>
+
+    <div class="info-grid">
+      <article>
+        <strong>24/7</strong>
+        <span>Panel operativo</span>
+      </article>
+
+      <article>
+        <strong>100%</strong>
+        <span>Control de servicios</span>
+      </article>
+
+      <article>
+        <strong>Admin</strong>
+        <span>Gestión centralizada</span>
+      </article>
+    </div>
+  </section>
+</div>

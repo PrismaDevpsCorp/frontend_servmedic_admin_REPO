@@ -1,0 +1,137 @@
+<div class="payments-page">
+  <section class="page-hero">
+    <div>
+      <p class="eyebrow">Gestión financiera</p>
+      <h1>Pagos registrados</h1>
+      <p>
+        Monitorea pagos de servicios médicos, comisión de plataforma,
+        neto del especialista, método de pago y trazabilidad económica.
+      </p>
+    </div>
+
+    <button type="button" class="primary-button" (click)="loadPayments()">
+      Actualizar
+    </button>
+  </section>
+
+  <section class="summary-grid" *ngIf="summary">
+    <article class="summary-card">
+      <span>Total pagos</span>
+      <strong>{{ summary.totalPayments }}</strong>
+      <small>Transacciones registradas</small>
+    </article>
+
+    <article class="summary-card">
+      <span>Monto bruto</span>
+      <strong>{{ money(summary.totalAmount) }}</strong>
+      <small>Total cobrado</small>
+    </article>
+
+    <article class="summary-card">
+      <span>Comisión plataforma</span>
+      <strong>{{ money(summary.totalPlatformCommission) }}</strong>
+      <small>Ingreso MedicDrive</small>
+    </article>
+
+    <article class="summary-card">
+      <span>Neto especialistas</span>
+      <strong>{{ money(summary.totalSpecialistNetAmount) }}</strong>
+      <small>Saldo para profesionales</small>
+    </article>
+  </section>
+
+  <section class="filters-card">
+    <span>Filtrar por estado:</span>
+
+    <div class="filter-buttons">
+      <button
+        type="button"
+        *ngFor="let item of statuses"
+        [class.active]="selectedStatus === item.value"
+        (click)="loadPayments(item.value)">
+        {{ item.label }}
+      </button>
+    </div>
+  </section>
+
+  <div *ngIf="loading" class="state-card">
+    Cargando pagos...
+  </div>
+
+  <div *ngIf="errorMessage" class="state-card error">
+    {{ errorMessage }}
+  </div>
+
+  <section class="payments-card" *ngIf="!loading && !errorMessage">
+    <div class="table-header">
+      <h2>Listado de pagos</h2>
+      <span>{{ payments.length }} registros</span>
+    </div>
+
+    <div class="empty" *ngIf="payments.length === 0">
+      No hay pagos para el filtro seleccionado.
+    </div>
+
+    <div class="payments-list" *ngIf="payments.length > 0">
+      <article class="payment-item" *ngFor="let payment of payments">
+        <div class="payment-main">
+          <div class="code-block">
+            <span>Solicitud</span>
+            <strong>{{ payment.requestCode }}</strong>
+            <small>
+              Servicio {{ requestStatusLabel(payment.requestStatus) }} ·
+              Pago #{{ payment.paymentId }}
+            </small>
+          </div>
+
+          <div class="status-block">
+            <strong class="badge" [ngClass]="statusClass(payment.status)">
+              {{ statusLabel(payment.status) }}
+            </strong>
+            <small>{{ payment.paymentMethod }} · {{ payment.currency }}</small>
+          </div>
+        </div>
+
+        <div class="amount-grid">
+          <div class="amount-box total">
+            <span>Monto pagado</span>
+            <strong>{{ money(payment.amount) }}</strong>
+            <small>{{ payment.paidAt ? (payment.paidAt | date:'dd/MM/yyyy HH:mm') : 'Sin fecha de pago' }}</small>
+          </div>
+
+          <div class="amount-box">
+            <span>Comisión plataforma</span>
+            <strong>{{ money(payment.platformCommissionAmount) }}</strong>
+            <small>{{ payment.platformCommissionPercent | number:'1.2-2' }}%</small>
+          </div>
+
+          <div class="amount-box">
+            <span>Neto especialista</span>
+            <strong>{{ money(payment.specialistNetAmount) }}</strong>
+            <small>Importe para billetera</small>
+          </div>
+
+          <div class="amount-box">
+            <span>Transacción</span>
+            <strong>{{ payment.externalTransactionId || 'Sin código' }}</strong>
+            <small>{{ payment.createdAt ? (payment.createdAt | date:'dd/MM/yyyy HH:mm') : 'Sin fecha' }}</small>
+          </div>
+        </div>
+
+        <div class="people-grid">
+          <div class="person-box">
+            <span>Paciente</span>
+            <strong>{{ payment.patientFullName }}</strong>
+            <small>{{ payment.patientMobilePhone }} · {{ payment.patientEmail }}</small>
+          </div>
+
+          <div class="person-box">
+            <span>Especialista</span>
+            <strong>{{ payment.specialistFullName }}</strong>
+            <small>{{ payment.specialistMobilePhone }} · {{ payment.specialistEmail }}</small>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>

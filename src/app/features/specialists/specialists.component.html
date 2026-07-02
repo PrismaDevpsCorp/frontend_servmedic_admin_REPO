@@ -1,0 +1,109 @@
+<div class="specialists-page">
+  <section class="page-hero">
+    <div>
+      <p class="eyebrow">Validación profesional</p>
+      <h1>Especialistas médicos</h1>
+      <p>
+        Administra postulaciones, estados de validación, disponibilidad y calificación de profesionales.
+      </p>
+    </div>
+
+    <button type="button" class="primary-button" (click)="loadSpecialists()">
+      Actualizar
+    </button>
+  </section>
+
+  <section class="filters-card">
+    <span>Filtrar por estado:</span>
+
+    <div class="filter-buttons">
+      <button
+        type="button"
+        *ngFor="let item of statuses"
+        [class.active]="selectedStatus === item.value"
+        (click)="loadSpecialists(item.value)">
+        {{ item.label }}
+      </button>
+    </div>
+  </section>
+
+  <div *ngIf="loading" class="state-card">
+    Cargando especialistas...
+  </div>
+
+  <div *ngIf="errorMessage" class="state-card error">
+    {{ errorMessage }}
+  </div>
+
+  <section class="table-card" *ngIf="!loading && !errorMessage">
+    <div class="table-header">
+      <h2>Listado de especialistas</h2>
+      <span>{{ specialists.length }} registros</span>
+    </div>
+
+    <div class="empty" *ngIf="specialists.length === 0">
+      No hay especialistas para el filtro seleccionado.
+    </div>
+
+    <div class="specialist-list" *ngIf="specialists.length > 0">
+      <article class="specialist-card" *ngFor="let specialist of specialists">
+        <div class="identity">
+          <div class="avatar">
+            {{ specialist.fullName.charAt(0) }}
+          </div>
+
+          <div>
+            <h3>{{ specialist.fullName }}</h3>
+            <p>{{ specialist.email }}</p>
+            <small>DNI: {{ specialist.dni }} · Cel: {{ specialist.mobilePhone }}</small>
+          </div>
+        </div>
+
+        <div class="details">
+          <div>
+            <span>Profesión</span>
+            <strong>{{ specialist.professionName }}</strong>
+            <small>{{ specialist.professionCode }}</small>
+          </div>
+
+          <div>
+            <span>Colegiatura</span>
+            <strong>{{ specialist.collegeNumber }}</strong>
+          </div>
+
+          <div>
+            <span>Rating</span>
+            <strong>{{ specialist.ratingAverage | number:'1.2-2' }}</strong>
+            <small>{{ specialist.ratingCount }} calificaciones</small>
+          </div>
+
+          <div>
+            <span>Estado</span>
+            <strong class="badge" [ngClass]="statusClass(specialist.status)">
+              {{ statusLabel(specialist.status) }}
+            </strong>
+            <small>{{ specialist.available ? 'Disponible' : 'No disponible' }}</small>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" (click)="changeStatus(specialist, 'ACTIVE')">
+            Activar
+          </button>
+
+          <button type="button" (click)="changeStatus(specialist, 'PENDING_INTERVIEW')">
+            Entrevista
+          </button>
+
+          <button type="button" (click)="changeStatus(specialist, 'SUSPENDED')">
+            Suspender
+          </button>
+
+          <button type="button" class="danger" (click)="changeStatus(specialist, 'REJECTED_EVALUATION')">
+            Rechazar
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>

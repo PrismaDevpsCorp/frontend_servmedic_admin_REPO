@@ -1,0 +1,47 @@
+<div class="admin-shell">
+  <aside class="sidebar">
+    <div class="brand">
+  <img src="branding/md_large_transparent.png" alt="MedicDrive" class="brand-logo-sidebar">
+</div>
+<nav class="menu">
+      <a class="menu-item" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a class="menu-item" routerLink="/pacientes" routerLinkActive="active">Pacientes</a>
+      <a class="menu-item" routerLink="/especialistas" routerLinkActive="active">Especialistas</a>
+      <a class="menu-item" routerLink="/solicitudes" routerLinkActive="active">Solicitudes</a>
+      <a class="menu-item" routerLink="/pagos" routerLinkActive="active">Pagos</a>
+      <a class="menu-item" routerLink="/calificaciones" routerLinkActive="active">Calificaciones</a>
+    </nav>
+
+    <div class="sidebar-card">
+      <strong><span class="sidebar-note-title-fix">Atención médica</span></strong>
+      <p><span class="sidebar-note-text-fix">Monitoreo de servicios domiciliarios en tiempo real.</span></p>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Panel administrativo</p>
+        <h2>Gestión de servicios médicos</h2>
+      </div>
+
+      <div class="admin-actions">
+        <div class="admin-profile">
+          <div class="profile-dot"></div>
+          <div>
+            <span>{{ session?.fullName || 'Administrador' }}</span>
+            <small>{{ session?.role || 'ADMIN' }}</small>
+          </div>
+        </div>
+
+        <button type="button" class="logout-button" (click)="logout()">
+          Cerrar sesión
+        </button>
+      </div>
+    </header>
+
+    <section class="content-card">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,589 @@
+.admin-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  background:
+    radial-gradient(circle at top left, rgba(24, 163, 174, 0.18), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.14), transparent 30%),
+    #eef7fb;
+  color: #0f172a;
+}
+
+.sidebar {
+  padding: 28px 22px;
+  background: linear-gradient(180deg, #073b4c 0%, #0b5870 55%, #0e7490 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  box-shadow: 12px 0 40px rgba(7, 59, 76, 0.22);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #22c55e, #06b6d4);
+  font-size: 32px;
+  font-weight: 800;
+  box-shadow: 0 18px 36px rgba(34, 197, 94, 0.28);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+
+.brand span {
+  font-size: 13px;
+  color: #c7f9ff;
+}
+
+.menu {
+  display: grid;
+  gap: 8px;
+}
+
+.menu-item {
+  padding: 14px 16px;
+  border-radius: 16px;
+  color: #dcfaff;
+  text-decoration: none;
+  cursor: default;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.menu-item.active,
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.sidebar-card {
+  margin-top: auto;
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.sidebar-card p {
+  margin-bottom: 0;
+  color: #d8fbff;
+  line-height: 1.5;
+}
+
+.main-content {
+  padding: 30px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: #0891b2;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+}
+
+.topbar h2 {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: -0.05em;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(14, 116, 144, 0.12);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+}
+
+.profile-dot {
+  width: 12px;
+  height: 12px;
+  background: #22c55e;
+  border-radius: 999px;
+  box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.12);
+}
+
+.content-card {
+  min-height: calc(100vh - 130px);
+}
+
+@media (max-width: 900px) {
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: relative;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    gap: 16px;
+    flex-direction: column;
+  }
+}
+.admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-profile div:last-child {
+  display: grid;
+  gap: 2px;
+}
+
+.admin-profile small {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.logout-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 16px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0891b2, #22c55e);
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(8, 145, 178, 0.22);
+}
+
+.logout-button:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .admin-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+.brand-logo-sidebar {
+  width: 140px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.brand-icon {
+  overflow: hidden;
+}
+
+.brand-icon img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-wordmark {
+  width: 150px;
+  min-height: 50px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.brand-logo-sidebar {
+  width: 132px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  margin: 0;
+}
+
+/* =========================================================
+   MEDICDRIVE SIDEBAR FINAL
+   ========================================================= */
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.brand,
+.sidebar-brand {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 24px !important;
+  padding: 18px 14px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08) !important;
+}
+
+.brand-logo-sidebar,
+.sidebar-brand img {
+  width: 100% !important;
+  max-width: 200px !important;
+  margin: 0 auto 12px !important;
+  display: block !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.brand h1,
+.sidebar-brand h1 {
+  color: #ffffff !important;
+  font-size: 1.65rem !important;
+  font-weight: 950 !important;
+  margin: 0 !important;
+  letter-spacing: -0.04em !important;
+}
+
+.brand p,
+.sidebar-brand p {
+  color: rgba(255, 255, 255, 0.78) !important;
+  margin: 6px 0 0 !important;
+  font-size: 0.95rem !important;
+}
+
+nav a,
+.menu a,
+.sidebar a {
+  border-radius: 18px !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+  transition: all 0.18s ease !important;
+}
+
+nav a:hover,
+nav a.active,
+.menu a:hover,
+.menu a.active,
+.sidebar a:hover,
+.sidebar a.active {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08) !important;
+}
+
+.sidebar-note,
+.support-card,
+.medical-note {
+  margin-top: auto !important;
+  border-radius: 24px !important;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.10)) !important;
+  border: 1px solid rgba(255,255,255,0.16) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08) !important;
+}
+
+.brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 0.8rem;
+}
+
+.brand > :not(.brand-logo-sidebar) {
+  display: none !important;
+}
+
+.brand-logo-sidebar {
+  display: block;
+  width: 170px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 14px;
+}
+/* =========================================================
+   FIX FINAL SIDEBAR: SOLO LOGO ALARGADO TRANSPARENTE
+   ========================================================= */
+
+.brand {
+  min-height: 120px !important;
+  padding: 18px 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 24px !important;
+}
+
+.brand > :not(.brand-logo-sidebar) {
+  display: none !important;
+}
+
+.brand-logo-sidebar {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 220px !important;
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* =========================================================
+   FIX LOGO SIDEBAR: CONTENEDOR CLARO PARA LOGO TRANSPARENTE
+   ========================================================= */
+
+.brand {
+  min-height: 132px !important;
+  padding: 16px 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  border-radius: 26px !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(226, 250, 241, 0.88)) !important;
+  border: 1px solid rgba(190, 229, 220, 0.95) !important;
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+
+.brand > :not(.brand-logo-sidebar) {
+  display: none !important;
+}
+
+.brand-logo-sidebar {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 230px !important;
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* =========================================================
+   FIX FINAL DASHBOARD/SIDEBAR TEXTOS
+   ========================================================= */
+
+/* Menú izquierdo más grande */
+nav a,
+.menu a,
+.sidebar a,
+aside a {
+  font-size: 1.08rem !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  padding-top: 17px !important;
+  padding-bottom: 17px !important;
+}
+
+/* Logo del sidebar con fondo claro */
+.brand {
+  min-height: 132px !important;
+  padding: 16px 14px !important;
+  margin-bottom: 24px !important;
+  border-radius: 26px !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(225, 249, 241, 0.90)) !important;
+  border: 1px solid rgba(190, 229, 220, 0.95) !important;
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+
+.brand-logo-sidebar {
+  width: 225px !important;
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+/* Encabezado superior alineado */
+.topbar,
+.header,
+.admin-header,
+.layout-header,
+main > header,
+.content > header {
+  min-height: 92px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  padding: 22px 28px !important;
+  margin-bottom: 22px !important;
+  border-radius: 0 0 28px 28px !important;
+}
+
+.topbar h1,
+.header h1,
+.admin-header h1,
+.layout-header h1,
+main > header h1,
+.content > header h1 {
+  margin: 0 !important;
+  font-size: clamp(1.95rem, 2.6vw, 2.55rem) !important;
+  line-height: 1.05 !important;
+}
+
+/* Títulos grandes internos más pequeños */
+.page-hero h1,
+.hero-card h1,
+.summary-hero h1,
+.panel-header h1,
+.card h1,
+section h1 {
+  font-size: clamp(2.25rem, 3.6vw, 3.25rem) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.06em !important;
+}
+
+/* Para Pacientes registrados, Calificaciones, etc. */
+main section h1,
+main .card h1,
+main .page-title h1 {
+  max-width: 900px !important;
+}
+
+/* Separación general de contenido */
+main,
+.content,
+.admin-content {
+  padding-top: 0 !important;
+}
+
+/* =========================================================
+   FIX FINAL: TARJETA INFERIOR SIDEBAR LEGIBLE
+   ========================================================= */
+
+.sidebar-note,
+.support-card,
+.medical-note,
+.sidebar-footer,
+.attention-card,
+aside [class*='note'],
+aside [class*='support'],
+aside [class*='attention'] {
+  padding: 20px 18px !important;
+  border-radius: 24px !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(225, 249, 241, 0.90)) !important;
+  border: 1px solid rgba(190, 229, 220, 0.92) !important;
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  color: #0b2435 !important;
+}
+
+.sidebar-note strong,
+.support-card strong,
+.medical-note strong,
+.sidebar-footer strong,
+.attention-card strong,
+aside [class*='note'] strong,
+aside [class*='support'] strong,
+aside [class*='attention'] strong {
+  display: block !important;
+  margin-bottom: 10px !important;
+  color: #0b2435 !important;
+  font-size: 1.05rem !important;
+  font-weight: 950 !important;
+  line-height: 1.25 !important;
+}
+
+.sidebar-note p,
+.support-card p,
+.medical-note p,
+.sidebar-footer p,
+.attention-card p,
+aside [class*='note'] p,
+aside [class*='support'] p,
+aside [class*='attention'] p {
+  margin: 0 !important;
+  color: #31556a !important;
+  font-size: 0.98rem !important;
+  font-weight: 600 !important;
+  line-height: 1.55 !important;
+}
+
+/* =========================================================
+   FIX DEFINITIVO - TARJETA INFERIOR IZQUIERDA
+   ========================================================= */
+
+.sidebar-note-title-fix {
+  display: block !important;
+  color: #153247 !important;
+  font-size: 1.08rem !important;
+  font-weight: 900 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.01em !important;
+  text-shadow: none !important;
+}
+
+.sidebar-note-text-fix {
+  display: block !important;
+  margin-top: 10px !important;
+  color: #496779 !important;
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  line-height: 1.55 !important;
+  text-shadow: none !important;
+}
+
+/* Si el contenedor sigue heredando color blanco, lo neutralizamos */
+.sidebar-note-title-fix *,
+.sidebar-note-text-fix * {
+  color: inherit !important;
+  text-shadow: none !important;
+}
+
+/* Refuerzo por si el bloque usa strong o p heredados */
+.sidebar-note-title-fix {
+  background: transparent !important;
+}
+
+.sidebar-note-text-fix {
+  background: transparent !important;
+}

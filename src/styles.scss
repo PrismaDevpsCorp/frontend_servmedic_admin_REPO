@@ -1,0 +1,505 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #eef7fb;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+/* =========================================================
+   MEDICDRIVE ADMIN - GLASSMORPHISM 3D GLOBAL THEME
+   ========================================================= */
+
+html,
+body {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(45, 212, 191, 0.24), transparent 34%),
+    radial-gradient(circle at 85% 10%, rgba(59, 130, 246, 0.22), transparent 34%),
+    linear-gradient(135deg, #041923 0%, #0b3435 42%, #071424 100%) !important;
+}
+
+body {
+  color: #061226 !important;
+}
+
+/* Layout principal */
+aside,
+.sidebar,
+.admin-sidebar,
+.sidenav,
+nav.sidebar {
+  background:
+    linear-gradient(180deg, rgba(9, 56, 68, 0.94), rgba(5, 29, 42, 0.97)) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    18px 0 44px rgba(0, 0, 0, 0.30),
+    inset -1px 0 rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(24px) !important;
+}
+
+/* Área de contenido */
+main,
+.main,
+.content,
+.admin-content,
+.page-content,
+.dashboard-page {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(236, 253, 245, 0.72), transparent 28%),
+    linear-gradient(135deg, rgba(236, 253, 245, 0.82), rgba(226, 246, 247, 0.72)) !important;
+}
+
+/* Encabezados y bloques grandes */
+header,
+.topbar,
+.page-header,
+.dashboard-header,
+.hero-card,
+.summary-hero,
+.panel-header {
+  border-radius: 30px !important;
+  background:
+    linear-gradient(145deg, rgba(245, 253, 255, 0.82), rgba(213, 236, 238, 0.64)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.64) !important;
+  box-shadow:
+    0 28px 70px rgba(4, 30, 45, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.80),
+    inset 0 -1px 0 rgba(4, 24, 39, 0.08) !important;
+  backdrop-filter: blur(22px) !important;
+}
+
+/* Tarjetas generales */
+.card,
+.metric-card,
+.stat-card,
+.summary-card,
+.info-card,
+.table-card,
+.filter-card,
+section[class*="card"],
+div[class*="card"] {
+  border-radius: 28px !important;
+  background:
+    linear-gradient(145deg, rgba(245, 253, 255, 0.84), rgba(218, 238, 239, 0.68)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.62) !important;
+  box-shadow:
+    0 24px 56px rgba(4, 30, 45, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0 rgba(4, 24, 39, 0.08) !important;
+  backdrop-filter: blur(22px) !important;
+}
+
+/* Tarjetas KPI */
+.metric-card,
+.stat-card,
+.summary-card {
+  transform: translateY(0);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.metric-card:hover,
+.stat-card:hover,
+.summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 32px 70px rgba(4, 30, 45, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82) !important;
+}
+
+/* Tipografía de títulos */
+h1,
+h2,
+h3 {
+  color: #061226 !important;
+  letter-spacing: -0.055em;
+}
+
+h1 {
+  font-weight: 950 !important;
+}
+
+h2,
+h3 {
+  font-weight: 900 !important;
+}
+
+/* Botones */
+button,
+.btn,
+a.button {
+  border-radius: 999px !important;
+  border: 0 !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.015em;
+  box-shadow:
+    0 16px 32px rgba(7, 95, 76, 0.24),
+    inset 0 2px 3px rgba(255, 255, 255, 0.28),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.16) !important;
+}
+
+button:not(:disabled),
+.btn,
+a.button {
+  background:
+    linear-gradient(135deg, #37d16c 0%, #0f8d76 48%, #075d58 100%) !important;
+  color: #ffffff !important;
+}
+
+button:hover:not(:disabled),
+.btn:hover,
+a.button:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+/* Inputs y filtros */
+input,
+select,
+textarea {
+  border-radius: 20px !important;
+  border: 1px solid rgba(255, 255, 255, 0.54) !important;
+  background:
+    linear-gradient(145deg, rgba(245, 253, 255, 0.76), rgba(215, 237, 239, 0.60)) !important;
+  box-shadow:
+    inset 0 3px 8px rgba(4, 30, 45, 0.08),
+    0 10px 22px rgba(4, 30, 45, 0.08) !important;
+  color: #061226 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+  border-color: rgba(45, 212, 191, 0.78) !important;
+  box-shadow:
+    0 0 0 4px rgba(45, 212, 191, 0.15),
+    inset 0 3px 8px rgba(4, 30, 45, 0.08) !important;
+}
+
+/* Tablas */
+table {
+  width: 100%;
+  border-collapse: separate !important;
+  border-spacing: 0 10px !important;
+}
+
+thead th {
+  color: #0f5965 !important;
+  font-size: 0.78rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 0 !important;
+}
+
+tbody tr {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(226, 246, 247, 0.60)) !important;
+  box-shadow: 0 14px 30px rgba(4, 30, 45, 0.08);
+}
+
+tbody td {
+  border-top: 1px solid rgba(255, 255, 255, 0.42) !important;
+  border-bottom: 1px solid rgba(4, 30, 45, 0.04) !important;
+}
+
+tbody td:first-child {
+  border-top-left-radius: 18px;
+  border-bottom-left-radius: 18px;
+}
+
+tbody td:last-child {
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px;
+}
+
+/* Badges y estados */
+.badge,
+.status,
+.tag,
+.pill,
+.role-badge {
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.62) !important;
+  border: 1px solid rgba(255, 255, 255, 0.56) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+  color: #0f5965 !important;
+  font-weight: 900 !important;
+}
+
+/* Alertas */
+.error,
+.alert,
+.message-error {
+  border-radius: 20px !important;
+  background: rgba(254, 226, 226, 0.88) !important;
+  color: #991b1b !important;
+  border: 1px solid rgba(248, 113, 113, 0.22) !important;
+  box-shadow: 0 16px 34px rgba(127, 29, 29, 0.10) !important;
+}
+
+.success,
+.message-success {
+  border-radius: 20px !important;
+  background: rgba(220, 252, 231, 0.88) !important;
+  color: #166534 !important;
+  border: 1px solid rgba(34, 197, 94, 0.22) !important;
+}
+
+/* Logo sidebar si existe */
+.brand-logo-sidebar {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+}
+
+/* =========================================================
+   MEDICDRIVE ADMIN FINAL - PANELES TIPO REFERENCIA
+   ========================================================= */
+
+html,
+body {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(86, 216, 171, 0.28), transparent 28%),
+    radial-gradient(circle at 88% 7%, rgba(76, 173, 255, 0.16), transparent 32%),
+    linear-gradient(135deg, #e9f5f1 0%, #edf7f8 46%, #ddecef 100%) !important;
+}
+
+body {
+  color: #10192d !important;
+}
+
+/* Sidebar oscuro premium */
+aside,
+.sidebar,
+.admin-sidebar,
+.sidenav,
+nav.sidebar {
+  background:
+    linear-gradient(180deg, #17394d 0%, #102d40 52%, #071b2b 100%) !important;
+  color: #ffffff !important;
+  box-shadow:
+    20px 0 44px rgba(6, 25, 38, 0.24),
+    inset -1px 0 0 rgba(255, 255, 255, 0.08) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+/* Contenido claro */
+main,
+.main,
+.content,
+.admin-content,
+.page-content,
+.dashboard-page {
+  background:
+    radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.72), transparent 28%),
+    linear-gradient(135deg, rgba(238, 249, 246, 0.92), rgba(227, 243, 246, 0.86)) !important;
+}
+
+/* Hero superior y cards */
+.page-hero,
+.hero-card,
+.summary-hero,
+.dashboard-header,
+.panel-header,
+header:not(.brand),
+.card,
+.metric-card,
+.stat-card,
+.summary-card,
+.info-card,
+.table-card,
+.filter-card,
+section[class*='card'],
+div[class*='card'] {
+  border-radius: 30px !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(240, 249, 250, 0.74)) !important;
+  border: 1px solid rgba(211, 232, 236, 0.92) !important;
+  box-shadow:
+    0 22px 52px rgba(18, 57, 76, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(14px) !important;
+}
+
+/* Títulos */
+h1,
+h2,
+h3 {
+  color: #11182e !important;
+  letter-spacing: -0.055em !important;
+}
+
+h1 {
+  font-weight: 950 !important;
+}
+
+h2,
+h3 {
+  font-weight: 900 !important;
+}
+
+/* Etiquetas superiores */
+.eyebrow,
+.kicker,
+.subtitle,
+.page-label,
+small {
+  letter-spacing: 0.12em;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #66798c;
+}
+
+/* Botones */
+button,
+.btn,
+a.button {
+  border-radius: 999px !important;
+  border: 0 !important;
+  font-weight: 900 !important;
+  box-shadow:
+    0 14px 26px rgba(44, 142, 118, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+}
+
+button:not(:disabled),
+.btn,
+a.button {
+  background: linear-gradient(90deg, #1d96bf 0%, #4bc96f 100%) !important;
+  color: #ffffff !important;
+}
+
+button:hover:not(:disabled),
+.btn:hover,
+a.button:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+/* Chips y filtros */
+.filter-chip,
+.chip,
+.pill,
+.badge,
+.status,
+.tag,
+.role-badge {
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.70) !important;
+  border: 1px solid rgba(203, 225, 230, 0.92) !important;
+  color: #31556a !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 16px rgba(18, 57, 76, 0.07) !important;
+}
+
+/* Inputs */
+input,
+select,
+textarea {
+  border-radius: 18px !important;
+  border: 1px solid rgba(198, 220, 226, 0.95) !important;
+  background: rgba(255, 255, 255, 0.68) !important;
+  color: #10192d !important;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.88),
+    0 8px 18px rgba(18, 57, 76, 0.06) !important;
+}
+
+/* Tablas */
+table {
+  width: 100%;
+  border-collapse: separate !important;
+  border-spacing: 0 10px !important;
+}
+
+thead th {
+  color: #64768a !important;
+  font-size: 0.78rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  border-bottom: 0 !important;
+}
+
+tbody tr {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(242, 249, 250, 0.72)) !important;
+  box-shadow: 0 10px 24px rgba(18, 57, 76, 0.07);
+}
+
+tbody td {
+  border: 0 !important;
+}
+
+tbody td:first-child {
+  border-top-left-radius: 18px;
+  border-bottom-left-radius: 18px;
+}
+
+tbody td:last-child {
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px;
+}
+
+/* Alertas */
+.error,
+.alert,
+.message-error {
+  border-radius: 20px !important;
+  background: rgba(254, 226, 226, 0.92) !important;
+  color: #991b1b !important;
+  border: 1px solid rgba(248, 113, 113, 0.24) !important;
+  box-shadow: 0 12px 26px rgba(127, 29, 29, 0.08) !important;
+}
+
+/* =========================================================
+   FIX GLOBAL MEDICDRIVE: TAMANOS DE MODULOS
+   ========================================================= */
+
+main h1,
+.content h1,
+.admin-content h1 {
+  font-size: clamp(2.15rem, 3.2vw, 3.1rem) !important;
+  line-height: 1.06 !important;
+}
+
+main h2,
+.content h2,
+.admin-content h2 {
+  font-size: clamp(1.75rem, 2.6vw, 2.45rem) !important;
+}
+
+main p,
+.content p,
+.admin-content p {
+  font-size: 1.05rem !important;
+  line-height: 1.65 !important;
+}
+
+/* Evitar que cards internas crezcan demasiado */
+.page-hero,
+.hero-card,
+.summary-hero,
+.panel-header {
+  padding: 34px 38px !important;
+}
+
+/* Mejor alineación de botones superiores */
+.page-hero button,
+.hero-card button,
+.summary-hero button,
+.panel-header button {
+  align-self: center !important;
+  min-width: 130px !important;
+}

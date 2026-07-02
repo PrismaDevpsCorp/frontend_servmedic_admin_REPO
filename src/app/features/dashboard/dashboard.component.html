@@ -1,0 +1,135 @@
+<div class="dashboard">
+  <section class="hero-panel">
+    <div>
+      <p class="eyebrow">Salud digital domiciliaria</p>
+      <h1>Resumen operativo MedicDrive</h1>
+      <p class="hero-text">
+        Monitorea pacientes, especialistas, solicitudes, pagos y operación médica desde un solo panel.
+      </p>
+    </div>
+
+    <button class="refresh-button" type="button" (click)="loadSummary()">
+      Actualizar datos
+    </button>
+  </section>
+
+  <div *ngIf="loading" class="state-card">
+    Cargando información del backend...
+  </div>
+
+  <div *ngIf="errorMessage" class="state-card error">
+    {{ errorMessage }}
+  </div>
+
+  <ng-container *ngIf="summary && !loading">
+    <section class="metrics-grid">
+      <article class="metric-card">
+        <span>Pacientes</span>
+        <strong>{{ summary.totalPatients }}</strong>
+        <small>Registrados en plataforma</small>
+      </article>
+
+      <article class="metric-card">
+        <span>Especialistas</span>
+        <strong>{{ summary.totalSpecialists }}</strong>
+        <small>{{ summary.activeSpecialists }} activos</small>
+      </article>
+
+      <article class="metric-card">
+        <span>Solicitudes</span>
+        <strong>{{ summary.totalMedicalRequests }}</strong>
+        <small>Servicios médicos generados</small>
+      </article>
+
+      <article class="metric-card">
+        <span>Pagos</span>
+        <strong>{{ summary.totalPayments }}</strong>
+        <small>Transacciones registradas</small>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Operación</p>
+            <h3>Solicitudes por estado</h3>
+          </div>
+        </div>
+
+        <div class="status-list">
+          <div class="status-row" *ngFor="let item of summary.medicalRequestsByStatus">
+            <span>{{ statusLabel(item.status) }}</span>
+            <strong>{{ item.total }}</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Finanzas</p>
+            <h3>Resumen económico</h3>
+          </div>
+        </div>
+
+        <div class="finance-list">
+          <div>
+            <span>Monto bruto</span>
+            <strong>{{ money(summary.grossAmount) }}</strong>
+          </div>
+
+          <div>
+            <span>Comisión plataforma</span>
+            <strong>{{ money(summary.platformCommissionAmount) }}</strong>
+          </div>
+
+          <div>
+            <span>Neto especialistas</span>
+            <strong>{{ money(summary.specialistNetAmount) }}</strong>
+          </div>
+
+          <div>
+            <span>Saldo billetera</span>
+            <strong>{{ money(summary.specialistAvailableWalletBalance) }}</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel wide">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Especialistas</p>
+            <h3>Validación profesional</h3>
+          </div>
+        </div>
+
+        <div class="specialist-grid">
+          <div>
+            <span>Activos</span>
+            <strong>{{ summary.activeSpecialists }}</strong>
+          </div>
+
+          <div>
+            <span>Pendientes validación</span>
+            <strong>{{ summary.pendingValidationSpecialists }}</strong>
+          </div>
+
+          <div>
+            <span>Pendientes entrevista</span>
+            <strong>{{ summary.pendingInterviewSpecialists }}</strong>
+          </div>
+
+          <div>
+            <span>Suspendidos</span>
+            <strong>{{ summary.suspendedSpecialists }}</strong>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <p class="generated">
+      Última generación: {{ summary.generatedAt }}
+    </p>
+  </ng-container>
+</div>

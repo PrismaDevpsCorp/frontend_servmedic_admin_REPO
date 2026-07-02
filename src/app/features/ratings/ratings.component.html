@@ -1,0 +1,123 @@
+<div class="ratings-page">
+  <section class="page-hero">
+    <div>
+      <p class="eyebrow">Control de calidad</p>
+      <h1>Calificaciones del servicio</h1>
+      <p>
+        Monitorea la satisfacción de pacientes y especialistas, comentarios,
+        puntajes y trazabilidad de calidad por solicitud médica.
+      </p>
+    </div>
+
+    <button type="button" class="primary-button" (click)="loadRatings()">
+      Actualizar
+    </button>
+  </section>
+
+  <section class="summary-grid" *ngIf="summary">
+    <article class="summary-card">
+      <span>Total calificaciones</span>
+      <strong>{{ summary.totalRatings }}</strong>
+      <small>Registros de calidad</small>
+    </article>
+
+    <article class="summary-card">
+      <span>Promedio general</span>
+      <strong>{{ number(summary.averageScore) }}</strong>
+      <small>{{ scoreStars(roundedScore(summary.averageScore)) }}</small>
+    </article>
+
+    <article class="summary-card">
+      <span>Paciente → Especialista</span>
+      <strong>{{ number(summary.averagePatientToSpecialistScore) }}</strong>
+      <small>{{ summary.patientToSpecialistRatings }} calificaciones</small>
+    </article>
+
+    <article class="summary-card">
+      <span>Especialista → Paciente</span>
+      <strong>{{ number(summary.averageSpecialistToPatientScore) }}</strong>
+      <small>{{ summary.specialistToPatientRatings }} calificaciones</small>
+    </article>
+  </section>
+
+  <section class="filters-card">
+    <span>Filtrar por tipo:</span>
+
+    <div class="filter-buttons">
+      <button
+        type="button"
+        *ngFor="let item of ratingTypes"
+        [class.active]="selectedRatingType === item.value"
+        (click)="loadRatings(item.value)">
+        {{ item.label }}
+      </button>
+    </div>
+  </section>
+
+  <div *ngIf="loading" class="state-card">
+    Cargando calificaciones...
+  </div>
+
+  <div *ngIf="errorMessage" class="state-card error">
+    {{ errorMessage }}
+  </div>
+
+  <section class="ratings-card" *ngIf="!loading && !errorMessage">
+    <div class="table-header">
+      <h2>Listado de calificaciones</h2>
+      <span>{{ ratings.length }} registros</span>
+    </div>
+
+    <div class="empty" *ngIf="ratings.length === 0">
+      No hay calificaciones para el filtro seleccionado.
+    </div>
+
+    <div class="ratings-list" *ngIf="ratings.length > 0">
+      <article class="rating-item" *ngFor="let rating of ratings">
+        <div class="rating-main">
+          <div class="code-block">
+            <span>Solicitud</span>
+            <strong>{{ rating.requestCode }}</strong>
+            <small>
+              {{ rating.requestStatus }} · Calificación #{{ rating.ratingId }}
+            </small>
+          </div>
+
+          <div class="status-block">
+            <strong class="badge" [ngClass]="ratingTypeClass(rating.ratingType)">
+              {{ ratingTypeLabel(rating.ratingType) }}
+            </strong>
+            <small>{{ rating.createdAt ? (rating.createdAt | date:'dd/MM/yyyy HH:mm') : 'Sin fecha' }}</small>
+          </div>
+        </div>
+
+        <div class="score-card">
+          <div>
+            <span>Puntaje</span>
+            <strong>{{ rating.score }} / 5</strong>
+            <small class="stars">{{ scoreStars(rating.score) }}</small>
+          </div>
+
+          <div>
+            <span>Comentario</span>
+            <p>{{ rating.comment || 'Sin comentario registrado.' }}</p>
+          </div>
+        </div>
+
+        <div class="people-grid">
+          <div class="person-box">
+            <span>Paciente</span>
+            <strong>{{ rating.patientFullName }}</strong>
+            <small>{{ rating.patientMobilePhone }} · {{ rating.patientEmail }}</small>
+          </div>
+
+          <div class="person-box">
+            <span>Especialista</span>
+            <strong>{{ rating.specialistFullName }}</strong>
+            <small>{{ rating.specialistMobilePhone }} · {{ rating.specialistEmail }}</small>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
