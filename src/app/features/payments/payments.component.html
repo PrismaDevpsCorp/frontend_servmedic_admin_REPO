@@ -1,120 +1,319 @@
 <div class="payments-page">
   <section class="page-hero">
     <div>
-      <p class="eyebrow">Gestión financiera</p>
-      <h1>Pagos registrados</h1>
+      <p class="eyebrow">
+        Administración financiera
+      </p>
+
+      <h1>Finanzas MedicDrive Plus</h1>
+
       <p>
-        Monitorea pagos de servicios médicos, comisión de plataforma,
-        neto del especialista, método de pago y trazabilidad económica.
+        Supervisa los pagos directos paciente → especialista,
+        el valor base del servicio, movilidad, adicionales,
+        comisión MedicDrive y neto del profesional.
+      </p>
+
+      <p>
+        MedicDrive no custodia el dinero del paciente.
+        La comisión de plataforma es 5% únicamente sobre
+        el valor base de la consulta o servicio.
       </p>
     </div>
 
-    <button type="button" class="primary-button" (click)="loadPayments()">
+    <button
+      type="button"
+      class="primary-button"
+      (click)="loadPayments()">
       Actualizar
     </button>
   </section>
 
-  <section class="summary-grid" *ngIf="summary">
+  <section
+    class="summary-grid"
+    *ngIf="summary">
+
     <article class="summary-card">
-      <span>Total pagos</span>
-      <strong>{{ summary.totalPayments }}</strong>
-      <small>Transacciones registradas</small>
+      <span>Operaciones</span>
+      <strong>{{ summary.totalOperations }}</strong>
+      <small>Pagos directos registrados</small>
     </article>
 
     <article class="summary-card">
-      <span>Monto bruto</span>
-      <strong>{{ money(summary.totalAmount) }}</strong>
-      <small>Total cobrado</small>
+      <span>Confirmados</span>
+      <strong>{{ summary.paidOperations }}</strong>
+      <small>Operaciones PAID</small>
     </article>
 
     <article class="summary-card">
-      <span>Comisión plataforma</span>
-      <strong>{{ money(summary.totalPlatformCommission) }}</strong>
-      <small>Ingreso MedicDrive</small>
+      <span>Pendientes</span>
+      <strong>{{ summary.pendingOperations }}</strong>
+      <small>Pendientes de validación</small>
+    </article>
+
+    <article class="summary-card">
+      <span>Rechazados</span>
+      <strong>{{ summary.rejectedOperations }}</strong>
+      <small>Evidencias rechazadas</small>
+    </article>
+
+    <article class="summary-card">
+      <span>Total confirmado</span>
+      <strong>{{ money(summary.paidTotalAmount) }}</strong>
+      <small>Cobrado directamente al especialista</small>
+    </article>
+
+    <article class="summary-card">
+      <span>Consulta base</span>
+      <strong>{{ money(summary.paidServiceAmount) }}</strong>
+      <small>Base comisionable</small>
+    </article>
+
+    <article class="summary-card">
+      <span>Movilidad</span>
+      <strong>{{ money(summary.paidMobilityAmount) }}</strong>
+      <small>No incrementa la comisión</small>
+    </article>
+
+    <article class="summary-card">
+      <span>Adicionales</span>
+      <strong>{{ money(summary.paidAdditionalAmount) }}</strong>
+      <small>No incrementan la comisión</small>
+    </article>
+
+    <article class="summary-card">
+      <span>Comisión MedicDrive</span>
+      <strong>{{ money(summary.platformCommissionAmount) }}</strong>
+      <small>5% solo sobre consulta base</small>
     </article>
 
     <article class="summary-card">
       <span>Neto especialistas</span>
-      <strong>{{ money(summary.totalSpecialistNetAmount) }}</strong>
-      <small>Saldo para profesionales</small>
+      <strong>{{ money(summary.specialistNetAmount) }}</strong>
+      <small>Total confirmado menos comisión</small>
     </article>
   </section>
 
   <section class="filters-card">
-    <span>Filtrar por estado:</span>
+    <div class="status-filter">
+      <span>Estado:</span>
 
-    <div class="filter-buttons">
-      <button
-        type="button"
-        *ngFor="let item of statuses"
-        [class.active]="selectedStatus === item.value"
-        (click)="loadPayments(item.value)">
-        {{ item.label }}
-      </button>
+      <div class="filter-buttons">
+        <button
+          type="button"
+          *ngFor="let item of statuses"
+          [class.active]="selectedStatus === item.value"
+          (click)="loadPayments(item.value)">
+          {{ item.label }}
+        </button>
+      </div>
+    </div>
+
+    <div class="advanced-filters">
+      <label class="filter-field search-field">
+        <span>Buscar</span>
+
+        <input
+          type="search"
+          [(ngModel)]="searchText"
+          placeholder="Solicitud, paciente, especialista o referencia">
+      </label>
+
+      <label class="filter-field">
+        <span>Método de pago</span>
+
+        <select [(ngModel)]="paymentMethodFilter">
+          <option value="">Todos</option>
+
+          <option
+            *ngFor="let method of paymentMethods"
+            [value]="method">
+            {{ method }}
+          </option>
+        </select>
+      </label>
+
+      <label class="filter-field">
+        <span>Desde</span>
+
+        <input
+          type="date"
+          [(ngModel)]="dateFrom">
+      </label>
+
+      <label class="filter-field">
+        <span>Hasta</span>
+
+        <input
+          type="date"
+          [(ngModel)]="dateTo">
+      </label>
+    </div>
+
+    <div class="filters-actions">
+      <span>
+        {{ filteredPayments.length }}
+        de
+        {{ payments.length }}
+        operaciones visibles
+      </span>
+
+      <div>
+        <button
+          type="button"
+          class="secondary-button"
+          (click)="clearSecondaryFilters()">
+          Limpiar filtros
+        </button>
+
+        <button
+          type="button"
+          class="primary-button"
+          [disabled]="filteredPayments.length === 0"
+          (click)="exportCsv()">
+          Exportar CSV
+        </button>
+      </div>
     </div>
   </section>
 
-  <div *ngIf="loading" class="state-card">
-    Cargando pagos...
+  <div
+    *ngIf="loading"
+    class="state-card">
+    Cargando gestión financiera...
   </div>
 
-  <div *ngIf="errorMessage" class="state-card error">
+  <div
+    *ngIf="errorMessage"
+    class="state-card error">
     {{ errorMessage }}
   </div>
 
-  <section class="payments-card" *ngIf="!loading && !errorMessage">
+  <section
+    class="payments-card"
+    *ngIf="!loading && !errorMessage">
+
     <div class="table-header">
-      <h2>Listado de pagos</h2>
-      <span>{{ payments.length }} registros</span>
+      <div>
+        <h2>Ledger financiero global</h2>
+
+        <small>
+          Flujo directo externo · fuente: medical_payments
+        </small>
+      </div>
+
+      <span>
+        {{ filteredPayments.length }} registros
+      </span>
     </div>
 
-    <div class="empty" *ngIf="payments.length === 0">
-      No hay pagos para el filtro seleccionado.
+    <div
+      class="empty"
+      *ngIf="filteredPayments.length === 0">
+      No hay operaciones para los filtros seleccionados.
     </div>
 
-    <div class="payments-list" *ngIf="payments.length > 0">
-      <article class="payment-item" *ngFor="let payment of payments">
+    <div
+      class="payments-list"
+      *ngIf="filteredPayments.length > 0">
+
+      <article
+        class="payment-item"
+        *ngFor="let payment of filteredPayments">
+
         <div class="payment-main">
           <div class="code-block">
             <span>Solicitud</span>
-            <strong>{{ payment.requestCode }}</strong>
+
+            <strong>
+              {{ payment.requestCode }}
+            </strong>
+
             <small>
-              Servicio {{ requestStatusLabel(payment.requestStatus) }} ·
-              Pago #{{ payment.paymentId }}
+              {{ requestStatusLabel(payment.requestStatus) }}
+              · Pago #{{ payment.paymentId }}
             </small>
           </div>
 
           <div class="status-block">
-            <strong class="badge" [ngClass]="statusClass(payment.status)">
+            <strong
+              class="badge"
+              [ngClass]="statusClass(payment.status)">
               {{ statusLabel(payment.status) }}
             </strong>
-            <small>{{ payment.paymentMethod }} · {{ payment.currency }}</small>
+
+            <small>
+              {{ payment.paymentMethod }}
+              · {{ payment.currency }}
+            </small>
+
+            <small>
+              Referencia:
+              {{ payment.externalTransactionId || 'Sin referencia' }}
+            </small>
           </div>
         </div>
 
         <div class="amount-grid">
-          <div class="amount-box total">
-            <span>Monto pagado</span>
-            <strong>{{ money(payment.amount) }}</strong>
-            <small>{{ payment.paidAt ? (payment.paidAt | date:'dd/MM/yyyy HH:mm') : 'Sin fecha de pago' }}</small>
+          <div class="amount-box">
+            <span>Consulta base</span>
+            <strong>{{ money(payment.serviceAmount) }}</strong>
+            <small>Base para comisión</small>
           </div>
 
           <div class="amount-box">
-            <span>Comisión plataforma</span>
-            <strong>{{ money(payment.platformCommissionAmount) }}</strong>
-            <small>{{ payment.platformCommissionPercent | number:'1.2-2' }}%</small>
+            <span>Movilidad</span>
+            <strong>{{ money(payment.mobilityAmount) }}</strong>
+            <small>No comisionable</small>
+          </div>
+
+          <div class="amount-box">
+            <span>Adicionales</span>
+            <strong>{{ money(payment.additionalAmount) }}</strong>
+            <small>No comisionable</small>
+          </div>
+
+          <div class="amount-box total">
+            <span>Total registrado</span>
+            <strong>{{ money(payment.amount) }}</strong>
+
+            <small>
+              {{
+                payment.paidAt
+                  ? (payment.paidAt | date:'dd/MM/yyyy HH:mm')
+                  : 'Aún no confirmado'
+              }}
+            </small>
+          </div>
+
+          <div class="amount-box">
+            <span>Comisión MedicDrive</span>
+
+            <strong *ngIf="isPaid(payment)">
+              {{ money(payment.platformCommissionAmount) }}
+            </strong>
+
+            <strong *ngIf="!isPaid(payment)">
+              No consolidado
+            </strong>
+
+            <small>
+              {{ payment.platformCommissionPercent | number:'1.2-2' }}%
+              solo sobre base
+            </small>
           </div>
 
           <div class="amount-box">
             <span>Neto especialista</span>
-            <strong>{{ money(payment.specialistNetAmount) }}</strong>
-            <small>Importe para billetera</small>
-          </div>
 
-          <div class="amount-box">
-            <span>Transacción</span>
-            <strong>{{ payment.externalTransactionId || 'Sin código' }}</strong>
-            <small>{{ payment.createdAt ? (payment.createdAt | date:'dd/MM/yyyy HH:mm') : 'Sin fecha' }}</small>
+            <strong *ngIf="isPaid(payment)">
+              {{ money(payment.specialistNetAmount) }}
+            </strong>
+
+            <strong *ngIf="!isPaid(payment)">
+              No consolidado
+            </strong>
+
+            <small>Solo se consolida con PAID</small>
           </div>
         </div>
 
@@ -122,13 +321,83 @@
           <div class="person-box">
             <span>Paciente</span>
             <strong>{{ payment.patientFullName }}</strong>
-            <small>{{ payment.patientMobilePhone }} · {{ payment.patientEmail }}</small>
+
+            <small>
+              {{ payment.patientMobilePhone }}
+              · {{ payment.patientEmail }}
+            </small>
           </div>
 
           <div class="person-box">
             <span>Especialista</span>
             <strong>{{ payment.specialistFullName }}</strong>
-            <small>{{ payment.specialistMobilePhone }} · {{ payment.specialistEmail }}</small>
+
+            <small>
+              {{ payment.specialistMobilePhone }}
+              · {{ payment.specialistEmail }}
+            </small>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="detail-toggle"
+          (click)="toggleDetail(payment.paymentId)">
+          {{
+            selectedPaymentId === payment.paymentId
+              ? 'Ocultar detalle'
+              : 'Ver detalle'
+          }}
+        </button>
+
+        <div
+          class="payment-detail"
+          *ngIf="selectedPaymentId === payment.paymentId">
+
+          <div class="detail-grid">
+            <div>
+              <span>ID pago</span>
+              <strong>{{ payment.paymentId }}</strong>
+            </div>
+
+            <div>
+              <span>ID solicitud</span>
+              <strong>{{ payment.medicalRequestId }}</strong>
+            </div>
+
+            <div>
+              <span>Flujo</span>
+              <strong>{{ payment.paymentFlow }}</strong>
+            </div>
+
+            <div>
+              <span>Referencia</span>
+              <strong>
+                {{ payment.externalTransactionId || 'Sin referencia' }}
+              </strong>
+            </div>
+
+            <div>
+              <span>Registrado</span>
+              <strong>
+                {{
+                  payment.createdAt
+                    ? (payment.createdAt | date:'dd/MM/yyyy HH:mm:ss')
+                    : 'Sin fecha'
+                }}
+              </strong>
+            </div>
+
+            <div>
+              <span>Confirmado</span>
+              <strong>
+                {{
+                  payment.paidAt
+                    ? (payment.paidAt | date:'dd/MM/yyyy HH:mm:ss')
+                    : 'No confirmado'
+                }}
+              </strong>
+            </div>
           </div>
         </div>
       </article>

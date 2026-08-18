@@ -14,11 +14,17 @@ export interface AdminPayment {
   specialistEmail: string;
   specialistMobilePhone: string;
 
+  serviceAmount: number;
+  mobilityAmount: number;
+  additionalAmount: number;
   amount: number;
+
   platformCommissionPercent: number;
   platformCommissionAmount: number;
   specialistNetAmount: number;
+
   currency: string;
+  paymentFlow: string;
   paymentMethod: string;
   status: string;
   externalTransactionId: string | null;
@@ -28,8 +34,16 @@ export interface AdminPayment {
 }
 
 export interface AdminPaymentSummary {
-  totalPayments: number;
-  totalAmount: number;
-  totalPlatformCommission: number;
-  totalSpecialistNetAmount: number;
+  totalOperations: number;
+  paidOperations: number;
+  pendingOperations: number;
+  rejectedOperations: number;
+
+  paidServiceAmount: number;
+  paidMobilityAmount: number;
+  paidAdditionalAmount: number;
+  paidTotalAmount: number;
+
+  platformCommissionAmount: number;
+  specialistNetAmount: number;
 }
