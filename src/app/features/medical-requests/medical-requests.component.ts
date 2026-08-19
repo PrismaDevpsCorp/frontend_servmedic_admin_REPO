@@ -1,20 +1,24 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { AdminMedicalRequest } from '../../core/models/admin-medical-request.model';
 import { MedicalRequestsService } from '../../core/services/medical-requests.service';
 
 @Component({
   selector: 'app-medical-requests',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './medical-requests.component.html',
   styleUrl: './medical-requests.component.scss'
 })
 export class MedicalRequestsComponent implements OnInit {
   requests: AdminMedicalRequest[] = [];
+  private allRequests: AdminMedicalRequest[] = [];
+
   loading = true;
   errorMessage = '';
   selectedStatus = '';
+  searchText = '';
 
   readonly statuses = [
     { value: '', label: 'Todas' },
@@ -45,7 +49,8 @@ export class MedicalRequestsComponent implements OnInit {
 
     this.medicalRequestsService.list(status).subscribe({
       next: (requests) => {
-        this.requests = requests;
+        this.allRequests = requests;
+        this.applySearch();
         this.loading = false;
         this.changeDetectorRef.detectChanges();
       },
@@ -56,6 +61,109 @@ export class MedicalRequestsComponent implements OnInit {
         this.changeDetectorRef.detectChanges();
       }
     });
+  }
+
+  applySearch(): void {
+    const terms =
+      this.searchTerms(
+        this.searchText
+      );
+
+    if (terms.length === 0) {
+      this.requests =
+        [...this.allRequests];
+
+      return;
+    }
+
+    this.requests =
+      this.allRequests.filter(
+        (request) => {
+
+          const searchable =
+            [
+              request.requestId,
+              request.requestCode,
+              request.status,
+
+              request.patientProfileId,
+              request.patientFullName,
+              request.patientMobilePhone,
+              request.patientEmail,
+
+              request.serviceCode,
+              request.serviceName,
+
+              request.specialistProfileId,
+              request.specialistFullName,
+              request.specialistMobilePhone,
+
+              request.estimatedAmount,
+              request.addressText,
+              request.addressReference,
+
+              request.paymentStatus,
+              request.paymentMethod,
+              request.paidAmount,
+
+              request.createdAt,
+              request.acceptedAt,
+              request.startedRouteAt,
+              request.startedAttentionAt,
+              request.finishedAt,
+              request.cancelledAt
+            ]
+            .map(
+              (value) =>
+                this.normalizeSearch(
+                  value
+                )
+            )
+            .join(' ');
+
+          return terms.every(
+            (term) =>
+              searchable.includes(
+                term
+              )
+          );
+        }
+      );
+  }
+
+  clearSearch(): void {
+    this.searchText = '';
+    this.applySearch();
+  }
+
+  private searchTerms(
+    value: unknown
+  ): string[] {
+
+    return this.normalizeSearch(
+      value
+    )
+    .split(/\s+/)
+    .filter(
+      (term) =>
+        Boolean(term)
+    );
+  }
+
+  private normalizeSearch(
+    value: unknown
+  ): string {
+
+    return String(
+      value ?? ''
+    )
+    .normalize('NFD')
+    .replace(
+      /[\u0300-\u036f]/g,
+      ''
+    )
+    .toLowerCase()
+    .trim();
   }
 
   money(value: number | null | undefined): string {

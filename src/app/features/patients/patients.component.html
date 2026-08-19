@@ -23,15 +23,16 @@
     <div class="search-box">
       <input
         type="text"
-        placeholder="Ejemplo: Juan, 12345678, correo..."
+        placeholder="Nombre, DNI, correo, celular, ID o solicitud..."
         [(ngModel)]="searchText"
-        (keyup.enter)="loadPatients()" />
+        (ngModelChange)="applySearch()"
+        autocomplete="off" />
 
-      <button type="button" (click)="loadPatients()">
-        Buscar
-      </button>
-
-      <button type="button" class="secondary" (click)="clearSearch()">
+      <button
+        type="button"
+        class="secondary"
+        *ngIf="searchText"
+        (click)="clearSearch()">
         Limpiar
       </button>
     </div>

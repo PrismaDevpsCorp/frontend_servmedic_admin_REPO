@@ -1,20 +1,24 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { AdminSpecialist } from '../../core/models/admin-specialist.model';
 import { SpecialistsService } from '../../core/services/specialists.service';
 
 @Component({
   selector: 'app-specialists',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './specialists.component.html',
   styleUrl: './specialists.component.scss'
 })
 export class SpecialistsComponent implements OnInit {
   specialists: AdminSpecialist[] = [];
+  private allSpecialists: AdminSpecialist[] = [];
+
   loading = true;
   errorMessage = '';
   selectedStatus = '';
+  searchText = '';
 
   readonly statuses = [
     { value: '', label: 'Todos' },
@@ -43,7 +47,8 @@ export class SpecialistsComponent implements OnInit {
 
     this.specialistsService.list(status).subscribe({
       next: (specialists) => {
-        this.specialists = specialists;
+        this.allSpecialists = specialists;
+        this.applySearch();
         this.loading = false;
         this.changeDetectorRef.detectChanges();
       },
@@ -54,6 +59,94 @@ export class SpecialistsComponent implements OnInit {
         this.changeDetectorRef.detectChanges();
       }
     });
+  }
+
+  applySearch(): void {
+    const terms =
+      this.searchTerms(
+        this.searchText
+      );
+
+    if (terms.length === 0) {
+      this.specialists =
+        [...this.allSpecialists];
+
+      return;
+    }
+
+    this.specialists =
+      this.allSpecialists.filter(
+        (specialist) => {
+
+          const searchable =
+            [
+              specialist.specialistProfileId,
+              specialist.userId,
+              specialist.fullName,
+              specialist.email,
+              specialist.dni,
+              specialist.mobilePhone,
+              specialist.professionCode,
+              specialist.professionName,
+              specialist.collegeNumber,
+              specialist.status,
+              specialist.available
+                ? 'disponible'
+                : 'no disponible',
+              specialist.ratingAverage,
+              specialist.ratingCount
+            ]
+            .map(
+              (value) =>
+                this.normalizeSearch(
+                  value
+                )
+            )
+            .join(' ');
+
+          return terms.every(
+            (term) =>
+              searchable.includes(
+                term
+              )
+          );
+        }
+      );
+  }
+
+  clearSearch(): void {
+    this.searchText = '';
+    this.applySearch();
+  }
+
+  private searchTerms(
+    value: unknown
+  ): string[] {
+
+    return this.normalizeSearch(
+      value
+    )
+    .split(/\s+/)
+    .filter(
+      (term) =>
+        Boolean(term)
+    );
+  }
+
+  private normalizeSearch(
+    value: unknown
+  ): string {
+
+    return String(
+      value ?? ''
+    )
+    .normalize('NFD')
+    .replace(
+      /[\u0300-\u036f]/g,
+      ''
+    )
+    .toLowerCase()
+    .trim();
   }
 
   changeStatus(specialist: AdminSpecialist, status: string): void {

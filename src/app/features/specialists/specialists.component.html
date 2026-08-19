@@ -27,6 +27,32 @@
     </div>
   </section>
 
+  <section class="search-card">
+    <div>
+      <span>Buscar especialista</span>
+      <p>
+        La búsqueda se actualiza automáticamente con cada palabra ingresada.
+      </p>
+    </div>
+
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Nombre, DNI, correo, profesión, colegiatura, estado..."
+        [(ngModel)]="searchText"
+        (ngModelChange)="applySearch()"
+        autocomplete="off" />
+
+      <button
+        type="button"
+        class="secondary"
+        *ngIf="searchText"
+        (click)="clearSearch()">
+        Limpiar
+      </button>
+    </div>
+  </section>
+
   <div *ngIf="loading" class="state-card">
     Cargando especialistas...
   </div>
